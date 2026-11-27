@@ -1,0 +1,28 @@
+name: Daily production smoke
+
+on:
+  schedule:
+    # 09:17 JST (00:17 UTC), once daily.
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-production-smoke
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check public frontend, API and database read
+        run: node scripts/smoke.mjs

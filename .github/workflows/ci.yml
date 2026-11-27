@@ -21,6 +21,8 @@ jobs:
         run: node --test --test-concurrency=1 scripts/context.test.mjs scripts/workflow-policy.test.mjs scripts/workspace-policy.test.mjs scripts/check-private-sources.test.mjs
       - name: Validate workflow state and evidence references
         run: node scripts/context.mjs check
+      - name: Check smoke monitor failure detection
+        run: node --test scripts/smoke.test.mjs
   verify:
     needs: harness
     runs-on: ubuntu-latest
