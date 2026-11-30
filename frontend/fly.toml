@@ -12,8 +12,8 @@ release_command_timeout = "15m0s"
 
 [env]
 APP_ENV = "production"
-CORS_ORIGINS = "https://world-history-practice.netlify.app"
-FRONTEND_URL = "https://world-history-practice.netlify.app"
+CORS_ORIGINS = "https://world-history.misato-lab.com"
+FRONTEND_URL = "https://world-history.misato-lab.com"
 NITRO_HOST = "0.0.0.0"
 NITRO_PORT = "3000"
 NODE_ENV = "production"

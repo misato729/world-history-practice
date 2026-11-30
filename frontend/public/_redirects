@@ -1,0 +1,6 @@
+# Legacy hosts redirect before asset shadowing, API proxying, or SPA fallback.
+https://world-history-practice.netlify.app/* https://world-history.misato-lab.com/:splat 301!
+http://world-history-practice.netlify.app/* https://world-history.misato-lab.com/:splat 301!
+
+/api/* https://world-history-practice.fly.dev/api/:splat 200!
+/* /index.html 200

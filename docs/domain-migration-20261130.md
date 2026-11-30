@@ -1,0 +1,42 @@
+# 世界史ラボの独自ドメイン移行（2026-11-30）
+
+新URLは `https://world-history.misato-lab.com/`。明示依頼により既存世界史ラボ専用のDNS・Netlify・Fly・GASだけを変更した。開始HEAD cf8f9f0、作業ツリーはクリーン。AGENTS.md・運用記録・workflowを確認。問題・採点・利用者・履歴・決済データへの書込、実メール・実課金・パスワード変更なし。
+
+## 本番反映
+
+- ムームーDNSに `world-history CNAME world-history-practice.netlify.app` を追加（本人が保存確定）。他の既存2CNAMEと設定1は保持。ネームサーバーは変更しない。
+- Netlify既存専用サイト `770ebe7e-9cdd-4afe-b664-b5cb2e2994ad` に新ドメインをPrimary domainとして登録。公開DNS 1.1.1.1/8.8.8.8の回答を確認。証明書issued（作成06:41:05Z、期限2027-02-28）、06:44Zに公開DNSの配信IPを使った証明書検証ありHTTPS200を確認した。その後にGAS/FlyのURLを切り替えた。証明書発行前は旧戻り先を維持。
+- GAS「世界史ラボ 再設定メール」のScript Propertiesは `FRONTEND_URL` だけを変更し保存。コード・デプロイ・共有鍵・送信状態は変更しない。全6プロパティの件数と対象外のDOM指紋（FNV-1a32+DJB2-32）を保存前後で照合し一致。実メールは送らない。
+- Fly既存2VMのFRONTEND_URL SecretとenvのFRONTEND_URL/CORS_ORIGINSを新URLへ同期。既存machine-configを基にURL2値のみ更新、release command・migration・新イメージのビルドなし。両VMでSSHから実効URL2値が新URLと一致することを値を出さず確認。
+- 両VMの既存image digest `sha256:c1798abe442679214ed893da35236500ec664141bb77c6342989fe57566f6d40`、URL2値以外のconfig（services/guest/restart/metadata/region等）、注入ファイル0件、対象外Secretの件数・digest一致。自動停止/起動設定を保持。
+- 追跡済みソースのgit archiveに今回の `_redirects` を追加し、既存と同じAPI先・ssr:false/serverDirでnetlify-static生成成功。原資料・秘密設定をビルド入力へ含めない。下書き生成後、HTTPS/Fly/GAS確認を経て本番へ公開。Netlify deploy `6b0d1aafb1303d69874144f4`、ready/published（06:48:13Z）。下書きの匿名401は既存Netlify保護であり、保護を無効化していない。
+- Netlifyのbuild_settings/processing_settings/plugins/Identity/alias/DNS zone/functions region/非Git配信保護/password/traffic rule設定は取得した事前控えとdeepEqual、集約SHA-256前後一致。独立した環境変数APIによる全Netlify変数の前後指紋は取得していない。Netlify環境変数の更新は行っていない。
+
+## 検証と残る範囲
+
+- 旧HTTPSホストの301はAPI/SPAより先に強制適用。ルート、下層、クエリ、実在する `/_nuxt/` asset、APIパスの新URLへの301を確認。HTTP旧URLは既存のNetlify HTTPS強制により旧HTTPSを経由し、新URLへ301する。途中で旧ページは表示しない。
+- Chromeで旧 `/reset-password?from=legacy#domain-check` から新URLの同path/query/fragmentへの遷移を確認。ただし最終画面は以下のDNS制約で表示未確認。
+- 新URLの主要静的画面・SPAパス・API health/updates、匿名me/admin/復習APIの401、許可OriginのCORSと他Origin不許可、正規化後reset-passwordのno-store/no-referrer/noindexをGET/HEAD/OPTIONSだけで検証。接続元DNSキャッシュのためcurlは公開DNSのIPを `--resolve` で指定し、TLS検証を有効にした。
+- 接続元ルーターDNSは新レコード作成前のNXDOMAINをキャッシュ。06:49:30Z時点の残TTLは2170秒（JST16:25:40頃まで）。通常の名前解決とChrome/IABはその影響を受けている。公開DNSの成功を、接続元からの通常接続成功やPC/SP実操作成功へ置き換えない。
+- **未完了：キャッシュ解消後の通常接続、PC・スマートフォンの主要画面/メニュー/ログイン・再設定導線の実操作、最終UI独立レビュー。** DNS反映の再保存、他サービスや端末のDNS設定変更は不要。新ドメインはhost-only認証Cookieを引き継がないので再ログインが必要。
+- smoke7件、GAS/relay合成8件、check-template、資料の全Git履歴保護検査、diff check成功。実Checkoutは呼ばない。Checkoutの成功/取消/規約等は実装上FRONTEND_URLから生成されることを確認。GAS送信元originも同URLの厳密比較であることを確認。
+- 本番Checkout POSTを含む検証案は自動承認レビューが決済状態を作るリスクとして実行前に拒否した。実行せず、GET/HEAD/OPTIONSのみへ縮小。実課金・実メール・実パスワード変更は検証対象外。
+- 独立担当domain_reviewが差分・smoke・転送順序・Fly/GAS更新手順を確認し事前PASS。本番の安全証跡・HTTP結果を独立照合中。未達のPC/SPを合格に数えない。
+
+詳細控え・安全な指紋・HTTP結果はGit除外の `local-only/domain-migration-20261130/`。秘密値・原資料は公開記録へ含めない。既存の `.context.lock`（11月3日作成）を削除せず、分離worktreeで今回のcheckpointを生成してstate競合確認後に同期する。
+
+## 今回の変更ファイル
+
+- `frontend/public/_redirects`：旧HTTP/HTTPSホスト限定の強制301、API200転送、SPA fallback。
+- `frontend/fly.toml`：CORS_ORIGINS/FRONTEND_URLの2値だけを変更。
+- `scripts/smoke.mjs`：画面監視先を新URLへ変更。APIの監視先は維持。
+- `scripts/smoke.test.mjs`：新画面URLへの監視を検査。
+- `docs/architecture.md`：公開URLを更新。
+- `docs/domain-migration-20261130.md`：本記録。
+- `docs/workflow/contexts/service.md`：現在地と本記録への参照。
+- `docs/workflow/state.json`：受入条件と進行中の状態。
+- `docs/workflow/handoffs/2026-11-30T06-47-52-600Z-r329.json`：今回の引き継ぎ。以後の送信・確認記録は追記する。
+
+## GitとCI
+
+本番配信済みのため `[skip netlify]` を付けて関連変更だけを通常commit/pushし、不要な再配信を避ける。必須CIは省略しない。送信結果と対象SHAのCI結果は取得後に追記する。

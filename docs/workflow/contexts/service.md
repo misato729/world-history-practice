@@ -332,3 +332,7 @@ h1を「世界史ラボとは」、試験概要を「→試験概要を見る」
 
 
 復習機能の送信・本番反映完了（2026-11-04）：CI全成功、独立最終レビューPASS。Fly/Netlify同SHAと設定保持、実ログインPC/SPと0件通知を確認。本番対象0件で回答の試験書込なし。[配信SHA・全変更・確認範囲](../../incorrect-review-release-20261104.md)。
+
+## 2026-11-30 独自ドメイン移行
+
+`domain_migration_20261130`。新URLは `https://world-history.misato-lab.com`。DNS/HTTPS、新URLへのFly/GAS同期、旧URL301を本番反映済み。既存イメージと対象外設定/秘密の指紋保持、HTTP検証と事前独立レビュー成功。接続元DNSのNXDOMAINキャッシュで通常接続・PC/SP実操作・最終UIレビューは未完了。[状態・保全・検証・変更一覧](../../domain-migration-20261130.md)を参照。

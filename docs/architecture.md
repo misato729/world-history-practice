@@ -10,7 +10,7 @@
 | 共通設定 | `config/exam.json`。試験固有の公開設定 |
 | 検証用サンプル | `content/questions.json`。合成テスト・空DBへの明示取込用。実問題の更新元にはしない |
 
-世界史ラボは独立したリポジトリ・環境変数・DBを持ちます。本番はNetlifyの静的画面、Fly.ioのNitro API、Neon PostgreSQLに分離しています。公開URLは `https://world-history-practice.netlify.app`。開発用Composeはfrontend（画面・API）とdbで、開発画面のAPIは同一オリジンの `/api/v1` を使用します。本番では別サービスのAPIへ接続するため、開発設定と区別します。
+世界史ラボは独立したリポジトリ・環境変数・DBを持ちます。本番はNetlifyの静的画面、Fly.ioのNitro API、Neon PostgreSQLに分離しています。公開URLは `https://world-history.misato-lab.com`。開発用Composeはfrontend（画面・API）とdbで、開発画面のAPIは同一オリジンの `/api/v1` を使用します。本番では別サービスのAPIへ接続するため、開発設定と区別します。
 
 元のNuxt設定はトップ等のSSRと演習等のブラウザ表示を使い分けます。本番Netlifyの静的生成とFly側の起動手順は[本番移行記録](production-migration-20261031.md)、手動コミットの経緯と残る設定上の注意は[手動変更の点検](manual-change-audit-20261101.md)を参照してください。
 

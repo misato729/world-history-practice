@@ -18,6 +18,7 @@ test('public read-only checks pass, including a valid empty updates table', asyn
     return url.endsWith('/updates') ? Response.json({ data: [] }) : response(url)
   }, log() {} }), true)
   assert.equal(calls.length, 3)
+  assert.equal(calls[0], 'https://world-history.misato-lab.com/')
 })
 
 test('transient network failure retries and recovers', async () => {

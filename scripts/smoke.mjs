@@ -3,7 +3,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 
 // Public, read-only requests. No login, answer submission, or payment operations.
 const checks = [
-  { name: 'frontend', url: 'https://world-history-practice.netlify.app/', type: 'text/html',
+  { name: 'frontend', url: 'https://world-history.misato-lab.com/', type: 'text/html',
     valid: body => /<html[\s>]/i.test(body) && body.includes('世界史ラボ') },
   { name: 'api-health', url: 'https://world-history-practice.fly.dev/api/v1/health', type: 'application/json',
     valid: body => body?.status === 'ok' && body.app === '世界史ラボ API' },
