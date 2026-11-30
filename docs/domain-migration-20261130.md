@@ -9,8 +9,8 @@
 - GAS「世界史ラボ 再設定メール」のScript Propertiesは `FRONTEND_URL` だけを変更し保存。コード・デプロイ・共有鍵・送信状態は変更しない。全6プロパティの件数と対象外のDOM指紋（FNV-1a32+DJB2-32）を保存前後で照合し一致。実メールは送らない。
 - Fly既存2VMのFRONTEND_URL SecretとenvのFRONTEND_URL/CORS_ORIGINSを新URLへ同期。既存machine-configを基にURL2値のみ更新、release command・migration・新イメージのビルドなし。両VMでSSHから実効URL2値が新URLと一致することを値を出さず確認。
 - 両VMの既存image digest `sha256:c1798abe442679214ed893da35236500ec664141bb77c6342989fe57566f6d40`、URL2値以外のconfig（services/guest/restart/metadata/region等）、注入ファイル0件、対象外Secretの件数・digest一致。自動停止/起動設定を保持。
-- 追跡済みソースのgit archiveに今回の `_redirects` を追加し、既存と同じAPI先・ssr:false/serverDirでnetlify-static生成成功。原資料・秘密設定をビルド入力へ含めない。下書き生成後、HTTPS/Fly/GAS確認を経て本番へ公開。Netlify deploy `6b0d1aafb1303d69874144f4`、ready/published（06:48:13Z）。下書きの匿名401は既存Netlify保護であり、保護を無効化していない。
-- Netlifyのbuild_settings/processing_settings/plugins/Identity/alias/DNS zone/functions region/非Git配信保護/password/traffic rule設定は取得した事前控えとdeepEqual、集約SHA-256前後一致。独立した環境変数APIによる全Netlify変数の前後指紋は取得していない。Netlify環境変数の更新は行っていない。
+- 追跡済みソースのgit archiveに今回の `_redirects` を追加し、既存と同じAPI先を使い、当初はdashboardのssr:false/serverDir設定でnetlify-static生成。初回配信の生成条件差は末尾の修正記録を参照。原資料・秘密設定をビルド入力へ含めない。下書き生成後、HTTPS/Fly/GAS確認を経て本番へ公開。Netlify deploy `6b0d1aafb1303d69874144f4`、ready/published（06:48:13Z）。下書きの匿名401は既存Netlify保護であり、保護を無効化していない。
+- Netlifyのbuild commandは下記の修正後コマンドへ変更。これと更新日時を除くbuild_settings/processing_settings/plugins/Identity/alias/DNS zone/functions region/非Git配信保護/password/traffic rule設定は事前控えとdeepEqual、集約SHA-256前後一致。独立した環境変数APIによる全Netlify変数の前後指紋は取得していない。Netlify環境変数の更新は行っていない。
 
 ## 検証と残る範囲
 
@@ -18,16 +18,17 @@
 - Chromeで旧 `/reset-password?from=legacy#domain-check` から新URLの同path/query/fragmentへの遷移を確認。ただし最終画面は以下のDNS制約で表示未確認。
 - 新URLの主要静的画面・SPAパス・API health/updates、匿名me/admin/復習APIの401、許可OriginのCORSと他Origin不許可、正規化後reset-passwordのno-store/no-referrer/noindexをGET/HEAD/OPTIONSだけで検証。接続元DNSキャッシュのためcurlは公開DNSのIPを `--resolve` で指定し、TLS検証を有効にした。
 - 接続元ルーターDNSは新レコード作成前のNXDOMAINをキャッシュ。06:49:30Z時点の残TTLは2170秒（JST16:25:40頃まで）。通常の名前解決とChrome/IABはその影響を受けている。公開DNSの成功を、接続元からの通常接続成功やPC/SP実操作成功へ置き換えない。
-- **未完了：キャッシュ解消後の通常接続、PC・スマートフォンの主要画面/メニュー/ログイン・再設定導線の実操作、最終UI独立レビュー。** DNS反映の再保存、他サービスや端末のDNS設定変更は不要。新ドメインはhost-only認証Cookieを引き継がないので再ログインが必要。
+- **未完了：キャッシュ解消後の接続元端末の通常接続、PC・スマートフォンの主要画面/メニュー/ログイン・再設定導線の実操作、最終UI独立レビュー。** DNS反映の再保存、他サービスや端末のDNS設定変更は不要。新ドメインはhost-only認証Cookieを引き継がないので再ログインが必要。
 - smoke7件、GAS/relay合成8件、check-template、資料の全Git履歴保護検査、diff check成功。実Checkoutは呼ばない。Checkoutの成功/取消/規約等は実装上FRONTEND_URLから生成されることを確認。GAS送信元originも同URLの厳密比較であることを確認。
 - 本番Checkout POSTを含む検証案は自動承認レビューが決済状態を作るリスクとして実行前に拒否した。実行せず、GET/HEAD/OPTIONSのみへ縮小。実課金・実メール・実パスワード変更は検証対象外。
-- 独立担当domain_reviewが差分・smoke・転送順序・Fly/GAS更新手順を確認し事前PASS。本番の安全証跡・HTTP結果を独立照合中。未達のPC/SPを合格に数えない。
+- 独立担当domain_reviewが差分・smoke・転送順序・Fly/GAS更新手順を確認し事前PASS。本番の安全証跡・HTTP25件・対象外保持・7adf88fの送信範囲も独立照合PASS。修正後のnetlify.toml・200.html fallbackも事前独立レビューPASS。未達のPC/SPを合格に数えない。
 
 詳細控え・安全な指紋・HTTP結果はGit除外の `local-only/domain-migration-20261130/`。秘密値・原資料は公開記録へ含めない。既存の `.context.lock`（11月3日作成）を削除せず、分離worktreeで今回のcheckpointを生成してstate競合確認後に同期する。
 
 ## 今回の変更ファイル
 
-- `frontend/public/_redirects`：旧HTTP/HTTPSホスト限定の強制301、API200転送、SPA fallback。
+- `frontend/public/_redirects`：旧HTTP/HTTPSホスト限定の強制301、API200転送、Nuxtの200.htmlへのSPA fallback。
+- `netlify.toml`：既存base/publish/API先を維持し、SSR初期HTMLを生成する静的ビルドコマンドを正本化。
 - `frontend/fly.toml`：CORS_ORIGINS/FRONTEND_URLの2値だけを変更。
 - `scripts/smoke.mjs`：画面監視先を新URLへ変更。APIの監視先は維持。
 - `scripts/smoke.test.mjs`：新画面URLへの監視を検査。
@@ -39,4 +40,18 @@
 
 ## GitとCI
 
-本番配信済みのため `[skip netlify]` を付けて関連変更だけを通常commit/pushし、不要な再配信を避ける。必須CIは省略しない。送信結果と対象SHAのCI結果は取得後に追記する。
+`7adf88f0772da51022860078308f7f26a3983c8b` をmainへ通常push、資料保護hook成功、remoteとの差分0/0。[必須CI46369823461](https://github.com/misato729/world-history-practice/actions/runs/46369823461)はharness/verifyとも成功。
+
+本番配信後の送信には `[skip netlify]` を付け、不要な再配信を避ける。必須CIは省略しない。下記の生成条件修正を含む追送のCIも完了まで確認する。
+
+## 初期HTMLの検査失敗と修正
+
+初回配信6b0d1aafb1303d69874144f4では、dashboardの旧build commandにあるssr:falseを採用した結果、初期HTMLがSPA shellとなった。元の実配信トップはSSR HTMLであり、生成条件の選択が実配信と異なっていた。[追加smoke46369940289](https://github.com/misato729/world-history-practice/actions/runs/46369940289)はAPI/DB成功・画面失敗。監視条件を緩めず、既存のSSR静的HTMLを維持する条件へ修正した。
+
+- 新設netlify.tomlではbase=frontend/publish=dist/API先を維持し、serverDirのbuild時注入だけを残して全体ssr:falseを除去。netlify-staticを明示。dashboardのcommandも同値へ合わせ、対象外build設定を比較して一致。Gitと本番コマンド一致を確認。
+- 依存symlinkを共有した隔離生成はNuxt cacheパスの不整合で失敗。依存も物理的に分離して再生成すると成功。通常ソース・Nuxt configは変更していない。
+- SSRトップを動的画面へ渡さないようSPA fallbackを /200.html に変更。旧ホスト301・API転送の順序は維持。
+- 最終deploy `6b0d1f593a71c65b79544b54`、ready/published（07:01:51Z）。トップHTML60406bytes、SHA-256 `a0de51ae5be8c7e56ea4de84a19de8835de0b4c0197e1eae3a0087c80344ebbd`。サイト名・模擬試験の初期HTMLを確認、転送ファイルはソースとbyte一致。
+- 修正版でHTTP25件を再実行し全成功。reset-passwordの正規化後のno-store/no-referrer/noindex、SPA・API・旧301を再確認。[通常DNSの追加smoke46370767522](https://github.com/misato729/world-history-practice/actions/runs/46370767522)は画面/API/DB読み取り3件すべて成功。Fly・DBの追加変更なし。
+
+追加の引き継ぎ：`docs/workflow/handoffs/2026-11-30T07-04-32-267Z-r330.json`。

@@ -1,0 +1,4 @@
+[build]
+base = "frontend"
+publish = "dist"
+command = "node -e \"const fs=require('node:fs');const p='nuxt.config.ts';fs.writeFileSync(p,fs.readFileSync(p,'utf8').replace('defineNuxtConfig({','defineNuxtConfig({ serverDir: \\'netlify-frontend-only\\','))\" && NUXT_PUBLIC_API_BASE=https://world-history-practice.fly.dev NITRO_PRESET=netlify-static npm run generate"
