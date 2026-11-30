@@ -18,10 +18,10 @@
 - Chromeで旧 `/reset-password?from=legacy#domain-check` から新URLの同path/query/fragmentへの遷移を確認。ただし最終画面は以下のDNS制約で表示未確認。
 - 新URLの主要静的画面・SPAパス・API health/updates、匿名me/admin/復習APIの401、許可OriginのCORSと他Origin不許可、正規化後reset-passwordのno-store/no-referrer/noindexをGET/HEAD/OPTIONSだけで検証。接続元DNSキャッシュのためcurlは公開DNSのIPを `--resolve` で指定し、TLS検証を有効にした。
 - 接続元ルーターDNSは新レコード作成前のNXDOMAINをキャッシュ。06:49:30Z時点の残TTLは2170秒（JST16:25:40頃まで）。通常の名前解決とChrome/IABはその影響を受けている。公開DNSの成功を、接続元からの通常接続成功やPC/SP実操作成功へ置き換えない。
-- **未完了：キャッシュ解消後の接続元端末の通常接続、PC・スマートフォンの主要画面/メニュー/ログイン・再設定導線の実操作、最終UI独立レビュー。** DNS反映の再保存、他サービスや端末のDNS設定変更は不要。新ドメインはhost-only認証Cookieを引き継がないので再ログインが必要。
+- **その後確認完了：07:26Z以降、通常Chromeで新URLに接続し、PC・スマートフォンの主要画面/メニュー/ログイン・再設定導線の実操作と最終UI独立レビューが成功。** DNS反映の再保存、他サービスや端末のDNS設定変更は不要。新ドメインはhost-only認証Cookieを引き継がないので再ログインが必要。
 - smoke7件、GAS/relay合成8件、check-template、資料の全Git履歴保護検査、diff check成功。実Checkoutは呼ばない。Checkoutの成功/取消/規約等は実装上FRONTEND_URLから生成されることを確認。GAS送信元originも同URLの厳密比較であることを確認。
 - 本番Checkout POSTを含む検証案は自動承認レビューが決済状態を作るリスクとして実行前に拒否した。実行せず、GET/HEAD/OPTIONSのみへ縮小。実課金・実メール・実パスワード変更は検証対象外。
-- 独立担当domain_reviewが差分・smoke・転送順序・Fly/GAS更新手順を確認し事前PASS。本番の安全証跡・HTTP25件・対象外保持・7adf88fの送信範囲も独立照合PASS。修正後のnetlify.toml・200.html fallbackも事前独立レビューPASS。未達のPC/SPを合格に数えない。
+- 独立担当domain_reviewが差分・smoke・転送順序・Fly/GAS更新手順を確認し事前PASS。本番の安全証跡・HTTP25件・対象外保持・7adf88fの送信範囲も独立照合PASS。修正後のnetlify.toml・200.html fallbackも事前独立レビューPASS。この時点ではPC/SP未達を合格に数えず、末尾の実操作完了後に最終判定した。
 
 詳細控え・安全な指紋・HTTP結果はGit除外の `local-only/domain-migration-20261130/`。秘密値・原資料は公開記録へ含めない。既存の `.context.lock`（11月3日作成）を削除せず、分離worktreeで今回のcheckpointを生成してstate競合確認後に同期する。
 
@@ -58,6 +58,24 @@
 
 公開HTTP応答はNetlify後処理後の60619bytes、SHA-256 `d02145358c7bfdb4a6fe98352057dedea11c54a36a57918526c390ff958ac2ee`。独立担当は生成元との差を本文非出力で照合し、Netlifyを示すscript213文字の挿入1箇所のみ、元内容の変更/削除なしを確認。生成元と公開応答の指紋を混同しない。修正後の公開SSR/SPA・設定保持・送信範囲も独立レビューPASS。
 
-初回本番smoke失敗は評価1として履歴へ残し、修正後の外部smoke成功と区別する。PC/SP未達のため合格評価・doneには進めない。
+初回本番smoke失敗は評価1として履歴へ残し、修正後の外部smoke成功と区別する。この時点ではPC/SP未達のため合格評価・doneに進めず、末尾の確認後に評価2を行う。
 
 CI/初回評価保存の引き継ぎ：`docs/workflow/handoffs/2026-11-30T07-08-19-594Z-r331.json`。
+
+## 通常ブラウザー・PC/SPの最終確認
+
+07:26:03Zに接続元ルーターDNSの応答がNOERRORへ更新された。07:30:31Zまでに独立担当domain_reviewが、DNS/hosts設定変更やoverrideなしの通常Chromeで新URLへの接続と実操作を確認しPASS。
+
+- PC1440×900とSP390×844で、トップ、メニュー、模試6アコーディオン、有料子リンク4件のpremium誘導、試験概要、規約、premium、ログイン→forgot-passwordを操作。ログイン/再設定の入力欄は合成値を入力するだけとし送信0件。
+- 匿名accountは新URLのloginへredirect条件を保持して案内。直接GETした無料演習 /practice/1/1 は実API読込が完了し、4radio/1formとAPI正常を確認。回答・次へ・履歴保存は行っていない。
+- 旧terms?from=legacy#domain-checkから新terms/?from=legacy#domain-checkへ遷移。既存の末尾slash正規化以外のpath/query/fragmentを維持し、PC/SPで規約画面の表示まで確認。
+- 測定した全画面で横overflowなし。SP演習操作要素の横範囲外0件。PC/SPトップ・forgot及びSPメニュー/ロック表示の視覚確認で意図しない重なり・はみ出しなし。viewportを復元し、新URLのタブを成果物として保持。
+- 安全な結果は `local-only/domain-migration-20261130/ui-safe-proof.json`。問題文・正答・認証情報・HTML本文は保存しない。
+
+接続元のcurl/NodeのOS名前解決は同時点でもENOTFOUNDが残り、ローカルsmokeは画面DNS失敗/API・DB成功だった。通常Chromeの成功や外部GitHub smoke3/3成功と分けて記録する。端末のDNS設定変更は本依頼の対象外として行わない。このCLI固有のキャッシュ残存を、本番障害・ブラウザー実操作未達と同一視しない。実ログイン・Checkout・メール配送・パスワード変更・全問/回答保存は未実行（今回の依頼の対象外）。
+
+記録コミット `82ac1064d6ac5b18eccf9b4c3ea9e7d8f05d39ad` もmainへpush済み、[必須CI46371453088](https://github.com/misato729/world-history-practice/actions/runs/46371453088)のharness/verify成功。skip netlifyにより最終公開deploy 6b0d1f593a71c65b79544b54は維持。UI完了を反映した記録のみを追加送信し、そのCIも完了まで確認する。
+
+完了評価/引き継ぎ：`docs/workflow/handoffs/2026-11-30T07-31-54-747Z-r332.json`。
+
+完了評価/引き継ぎ：`docs/workflow/handoffs/2026-11-30T07-31-56-083Z-r333.json`。
