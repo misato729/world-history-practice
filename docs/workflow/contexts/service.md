@@ -335,4 +335,4 @@ h1を「世界史ラボとは」、試験概要を「→試験概要を見る」
 
 ## 2026-11-30 独自ドメイン移行
 
-`domain_migration_20261130`。新URLは `https://world-history.misato-lab.com`。DNS/HTTPS、新URLへのFly/GAS同期、旧URL301を本番反映済み。既存イメージと対象外設定/秘密の指紋保持、HTTP検証と事前独立レビュー成功。接続元DNSのNXDOMAINキャッシュで通常接続・PC/SP実操作・最終UIレビューは未完了。[状態・保全・検証・変更一覧](../../domain-migration-20261130.md)を参照。
+`domain_migration_20261130`。新URLは `https://world-history.misato-lab.com`。DNS/HTTPS、新URLへのFly/GAS同期、旧URL301を本番反映済み。既存イメージと対象外設定/秘密の指紋保持、HTTP25件、外部通常DNS smoke3件、SSR静的HTML/SPA修正、独立設定レビューと修正コードCI成功。接続元DNSのNXDOMAINキャッシュで通常接続・PC/SP実操作・最終UIレビューは未完了。[状態・保全・検証・変更一覧](../../domain-migration-20261130.md)を参照。

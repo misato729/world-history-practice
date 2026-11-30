@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "revision": 330,
-  "updated_at": "2026-11-30T07:04:32.267Z",
+  "revision": 331,
+  "updated_at": "2026-11-30T07:08:19.594Z",
   "workspace_relative_to_repo": ".",
   "active_context": "service",
-  "last_checkpoint": "docs/workflow/handoffs/2026-11-30T07-04-32-267Z-r330.json",
+  "last_checkpoint": "docs/workflow/handoffs/2026-11-30T07-08-19-594Z-r331.json",
   "contexts": [
     {
       "id": "product",
@@ -8011,12 +8011,12 @@
       "authorization": "requested",
       "request_ref": "2026-11-30 世界史ラボをworld-history.misato-lab.comへ変更。DNS/ホスティング/URL設定、本番反映、限定commit/push/CIまで明示許可",
       "depends_on": [],
-      "next_action": "最終変更のcommit/pushと必須CI確認。接続元DNSキャッシュ解消後にPC/SP実操作と最終UIレビュー",
+      "next_action": "記録追送CI確認。接続元DNSのNXDOMAINキャッシュ解消後に通常接続/PCSP実操作・最終UIレビュー、評価2と完了gate",
       "evidence": [
         "docs/domain-migration-20261130.md"
       ],
-      "last_verified_at": "2026-11-30T07:04:31.776Z",
-      "verification_scope": "最終Netlify 6b0d1f593a71c65b79544b54公開、SSR初期HTML/200.htmlとHTTP25件成功。通常DNSのGitHub本番smoke3/3成功。Fly/GAS新URL・対象外設定/秘密/イメージ保持、設定と送信範囲の独立レビューPASS。接続元端末DNS/PCSPは未完了。",
+      "last_verified_at": "2026-11-30T07:08:19.138Z",
+      "verification_scope": "最終Netlify 6b0d1f593a71c65b79544b54公開、SSR初期HTML/200.htmlとHTTP25件成功。通常DNSのGitHub本番smoke3/3成功。Fly/GAS新URL・対象外設定/秘密/イメージ保持、設定と送信範囲の独立レビューPASS。接続元端末DNS/PCSPは未完了。 修正コードc9ef969の必須CI harness/verify成功。",
       "acceptance": [
         {
           "id": "https",
@@ -8043,9 +8043,11 @@
           "kind": "automated",
           "description": "資料保護、限定commit/push、必須CI成功",
           "verification": "保護hookとGit/Actions結果",
-          "status": "pending",
-          "evidence": [],
-          "checked_at": null
+          "status": "passed",
+          "evidence": [
+            "docs/domain-migration-20261130.md"
+          ],
+          "checked_at": "2026-11-30T07:08:19.138Z"
         },
         {
           "id": "review",
@@ -8061,7 +8063,19 @@
       "execution": {
         "worker": "domain_migration_implementer",
         "max_attempts": 3,
-        "attempts": []
+        "attempts": [
+          {
+            "number": 1,
+            "outcome": "failed",
+            "summary": "初回本番smoke46369940289でAPI/DB成功、SSR無効化により画面契約が失敗。以後SSR静的HTMLと200.htmlを修正し46370767522で全成功。初回の評価を保存。",
+            "at": "2026-11-30T06:56:39.035Z",
+            "failed_criteria": [
+              "production",
+              "delivery",
+              "review"
+            ]
+          }
+        ]
       }
     }
   ],

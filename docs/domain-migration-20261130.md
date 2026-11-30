@@ -42,7 +42,7 @@
 
 `7adf88f0772da51022860078308f7f26a3983c8b` をmainへ通常push、資料保護hook成功、remoteとの差分0/0。[必須CI46369823461](https://github.com/misato729/world-history-practice/actions/runs/46369823461)はharness/verifyとも成功。
 
-本番配信後の送信には `[skip netlify]` を付け、不要な再配信を避ける。必須CIは省略しない。下記の生成条件修正を含む追送のCIも完了まで確認する。
+修正コミット `c9ef969b32195be30c087010f643c5f9e49e8b65` もmainへpush、[必須CI46370989398](https://github.com/misato729/world-history-practice/actions/runs/46370989398)はharness/verifyとも成功。本番配信後の送信には `[skip netlify]` を付けて不要な再配信を避け、必須CIを省略しない。記録だけの最終追送もCIを確認する。
 
 ## 初期HTMLの検査失敗と修正
 
@@ -51,7 +51,13 @@
 - 新設netlify.tomlではbase=frontend/publish=dist/API先を維持し、serverDirのbuild時注入だけを残して全体ssr:falseを除去。netlify-staticを明示。dashboardのcommandも同値へ合わせ、対象外build設定を比較して一致。Gitと本番コマンド一致を確認。
 - 依存symlinkを共有した隔離生成はNuxt cacheパスの不整合で失敗。依存も物理的に分離して再生成すると成功。通常ソース・Nuxt configは変更していない。
 - SSRトップを動的画面へ渡さないようSPA fallbackを /200.html に変更。旧ホスト301・API転送の順序は維持。
-- 最終deploy `6b0d1f593a71c65b79544b54`、ready/published（07:01:51Z）。トップHTML60406bytes、SHA-256 `a0de51ae5be8c7e56ea4de84a19de8835de0b4c0197e1eae3a0087c80344ebbd`。サイト名・模擬試験の初期HTMLを確認、転送ファイルはソースとbyte一致。
+- 最終deploy `6b0d1f593a71c65b79544b54`、ready/published（07:01:51Z）。生成元distのトップHTML60406bytes、SHA-256 `a0de51ae5be8c7e56ea4de84a19de8835de0b4c0197e1eae3a0087c80344ebbd`。サイト名・模擬試験の初期HTMLを確認、転送ファイルはソースとbyte一致。
 - 修正版でHTTP25件を再実行し全成功。reset-passwordの正規化後のno-store/no-referrer/noindex、SPA・API・旧301を再確認。[通常DNSの追加smoke46370767522](https://github.com/misato729/world-history-practice/actions/runs/46370767522)は画面/API/DB読み取り3件すべて成功。Fly・DBの追加変更なし。
 
 追加の引き継ぎ：`docs/workflow/handoffs/2026-11-30T07-04-32-267Z-r330.json`。
+
+公開HTTP応答はNetlify後処理後の60619bytes、SHA-256 `d02145358c7bfdb4a6fe98352057dedea11c54a36a57918526c390ff958ac2ee`。独立担当は生成元との差を本文非出力で照合し、Netlifyを示すscript213文字の挿入1箇所のみ、元内容の変更/削除なしを確認。生成元と公開応答の指紋を混同しない。修正後の公開SSR/SPA・設定保持・送信範囲も独立レビューPASS。
+
+初回本番smoke失敗は評価1として履歴へ残し、修正後の外部smoke成功と区別する。PC/SP未達のため合格評価・doneには進めない。
+
+CI/初回評価保存の引き継ぎ：`docs/workflow/handoffs/2026-11-30T07-08-19-594Z-r331.json`。
