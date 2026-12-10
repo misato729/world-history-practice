@@ -339,5 +339,175 @@ export const STATIC_EXAM_GROUPS: Record<number, { id: number; group_number: numb
         24
       ]
     }
+  ],
+  "11": [
+    {
+      "id": 45,
+      "group_number": 1,
+      "title": "気候の変動と人類社会",
+      "question_numbers": [
+        1
+      ]
+    },
+    {
+      "id": 46,
+      "group_number": 2,
+      "title": "天体へのまなざしと宇宙開発",
+      "question_numbers": [
+        9
+      ]
+    },
+    {
+      "id": 47,
+      "group_number": 3,
+      "title": "文字をつくり、受け継ぐ",
+      "question_numbers": [
+        16
+      ]
+    },
+    {
+      "id": 48,
+      "group_number": 4,
+      "title": "軍隊の担い手と国家",
+      "question_numbers": [
+        24
+      ]
+    }
+  ],
+  "12": [
+    {
+      "id": 49,
+      "group_number": 1,
+      "title": "議会と選挙権のひろがり",
+      "question_numbers": [
+        1
+      ]
+    },
+    {
+      "id": 50,
+      "group_number": 2,
+      "title": "北アメリカ3国の国境と社会",
+      "question_numbers": [
+        9
+      ]
+    },
+    {
+      "id": 51,
+      "group_number": 3,
+      "title": "世界を結ぶ交通と通信",
+      "question_numbers": [
+        16
+      ]
+    },
+    {
+      "id": 52,
+      "group_number": 4,
+      "title": "建築と絵画の様式",
+      "question_numbers": [
+        24
+      ]
+    }
+  ],
+  "13": [
+    {
+      "id": 53,
+      "group_number": 1,
+      "title": "核兵器と国際社会",
+      "question_numbers": [
+        1
+      ]
+    },
+    {
+      "id": 54,
+      "group_number": 2,
+      "title": "人口の変動と人の移動",
+      "question_numbers": [
+        9
+      ]
+    },
+    {
+      "id": 55,
+      "group_number": 3,
+      "title": "奴隷制と解放",
+      "question_numbers": [
+        16
+      ]
+    },
+    {
+      "id": 56,
+      "group_number": 4,
+      "title": "民衆反乱と社会の変動",
+      "question_numbers": [
+        24
+      ]
+    }
+  ],
+  "14": [
+    {
+      "id": 57,
+      "group_number": 1,
+      "title": "関税と通商の歴史",
+      "question_numbers": [
+        1
+      ]
+    },
+    {
+      "id": 58,
+      "group_number": 2,
+      "title": "アメリカ独立革命と権利の文書",
+      "question_numbers": [
+        9
+      ]
+    },
+    {
+      "id": 59,
+      "group_number": 3,
+      "title": "王位の継承と女性の君主",
+      "question_numbers": [
+        16
+      ]
+    },
+    {
+      "id": 60,
+      "group_number": 4,
+      "title": "詩と劇と小説",
+      "question_numbers": [
+        24
+      ]
+    }
+  ],
+  "15": [
+    {
+      "id": 61,
+      "group_number": 1,
+      "title": "先住民と国家",
+      "question_numbers": [
+        1
+      ]
+    },
+    {
+      "id": 62,
+      "group_number": 2,
+      "title": "ローマ教皇と世俗の権力",
+      "question_numbers": [
+        9
+      ]
+    },
+    {
+      "id": 63,
+      "group_number": 3,
+      "title": "帝国の解体と民族自決",
+      "question_numbers": [
+        16
+      ]
+    },
+    {
+      "id": 64,
+      "group_number": 4,
+      "title": "歴史を書くということ",
+      "question_numbers": [
+        24
+      ]
+    }
   ]
 }

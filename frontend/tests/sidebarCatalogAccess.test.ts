@@ -163,7 +163,7 @@ test('a free member keeps locked paid accordions after the real free catalog loa
   try {
     h.requests[0]!.result.resolve({ data: [...sparseCatalog(), { exam_number: 6, question_numbers: [99], access: 'paid_membership_required' }] })
     await flush()
-    assert.deepEqual(h.sidebar.exams.value.map((exam: catalog.ExamCatalogEntry) => exam.exam_number), [1, 6, 7, 8, 9, 10])
+    assert.deepEqual(h.sidebar.exams.value.map((exam: catalog.ExamCatalogEntry) => exam.exam_number), [1, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15])
     assert.equal(h.sidebar.examTarget(h.sidebar.exams.value[0]), '/practice/1/3')
     const paid = h.sidebar.exams.value.find((exam: catalog.ExamCatalogEntry) => exam.exam_number === 6)
     assert.equal(h.sidebar.isStaticExamLocked(paid), true)

@@ -1,3 +1,4 @@
+import { MOCK_11_15_ESSAY_PROFILES } from './mock-11-15-essay-profiles.ts'
 import { MOCK_08_10_ESSAY_PROFILES_V3 } from './mock-08-10-essay-profile-v3.ts'
 import { MOCK_08_10_ESSAY_PROFILE_REVISIONS } from './mock-08-10-essay-profile-revisions.ts'
 import { MOCK_08_10_ESSAY_PROFILES } from './mock-08-10-essay-profiles.ts'
@@ -2962,6 +2963,7 @@ export const allEssayRuleProfiles: EssayScoringProfile[] = [
   ...MOCK_08_10_ESSAY_PROFILES,
   ...MOCK_08_10_ESSAY_PROFILE_REVISIONS,
   ...MOCK_08_10_ESSAY_PROFILES_V3,
+  ...MOCK_11_15_ESSAY_PROFILES,
 ]
 
 export function getEssayRuleProfile(id: string, version?: number): EssayScoringProfile | undefined {

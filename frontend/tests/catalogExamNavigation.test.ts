@@ -83,7 +83,7 @@ test('free API results keep sparse public groups and append each locked slot onc
   ]
   const before = JSON.stringify(source)
   const rows = createSidebarExamCatalog(source, true, false)
-  assert.deepEqual(rows.map(row => row.exam_number), [1, 6, 7, 8, 9, 10])
+  assert.deepEqual(rows.map(row => row.exam_number), [1, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15])
   assert.equal(rows[0]!.isStatic, false)
   assert.equal(catalogGroupLinks(rows[0]!)[0]!.to, '/practice/1/7')
   for (const row of rows.slice(1)) {
