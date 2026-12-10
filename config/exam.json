@@ -30,7 +30,7 @@
     ]
   },
   "exam": {
-    "set_count": 15,
+    "set_count": 20,
     "questions_per_exam": 5,
     "choice_labels": [
       "①",

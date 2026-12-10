@@ -509,5 +509,175 @@ export const STATIC_EXAM_GROUPS: Record<number, { id: number; group_number: numb
         24
       ]
     }
+  ],
+  "16": [
+    {
+      "id": 65,
+      "group_number": 1,
+      "title": "草原と遊牧民",
+      "question_numbers": [
+        1
+      ]
+    },
+    {
+      "id": 66,
+      "group_number": 2,
+      "title": "競技と祝祭",
+      "question_numbers": [
+        9
+      ]
+    },
+    {
+      "id": 67,
+      "group_number": 3,
+      "title": "人材の登用と官僚",
+      "question_numbers": [
+        16
+      ]
+    },
+    {
+      "id": 68,
+      "group_number": 4,
+      "title": "支配層と身分",
+      "question_numbers": [
+        24
+      ]
+    }
+  ],
+  "17": [
+    {
+      "id": 69,
+      "group_number": 1,
+      "title": "東南アジアの国家と地域協力",
+      "question_numbers": [
+        1
+      ]
+    },
+    {
+      "id": 70,
+      "group_number": 2,
+      "title": "ヨーロッパの統合",
+      "question_numbers": [
+        9
+      ]
+    },
+    {
+      "id": 71,
+      "group_number": 3,
+      "title": "正統と異端、宗派の分立",
+      "question_numbers": [
+        16
+      ]
+    },
+    {
+      "id": 72,
+      "group_number": 4,
+      "title": "土地制度と農民",
+      "question_numbers": [
+        24
+      ]
+    }
+  ],
+  "18": [
+    {
+      "id": 73,
+      "group_number": 1,
+      "title": "科学の発見と社会",
+      "question_numbers": [
+        1
+      ]
+    },
+    {
+      "id": 74,
+      "group_number": 2,
+      "title": "ナイルの国の5000年",
+      "question_numbers": [
+        9
+      ]
+    },
+    {
+      "id": 75,
+      "group_number": 3,
+      "title": "仏教のひろがり",
+      "question_numbers": [
+        16
+      ]
+    },
+    {
+      "id": 76,
+      "group_number": 4,
+      "title": "経済思想と経済政策",
+      "question_numbers": [
+        24
+      ]
+    }
+  ],
+  "19": [
+    {
+      "id": 77,
+      "group_number": 1,
+      "title": "アフリカの歴史と国際社会",
+      "question_numbers": [
+        1
+      ]
+    },
+    {
+      "id": 78,
+      "group_number": 2,
+      "title": "共和政の系譜",
+      "question_numbers": [
+        9
+      ]
+    },
+    {
+      "id": 79,
+      "group_number": 3,
+      "title": "冷戦と分断",
+      "question_numbers": [
+        16
+      ]
+    },
+    {
+      "id": 80,
+      "group_number": 4,
+      "title": "東アジアの開国と変革",
+      "question_numbers": [
+        24
+      ]
+    }
+  ],
+  "20": [
+    {
+      "id": 81,
+      "group_number": 1,
+      "title": "メディアと政治・社会",
+      "question_numbers": [
+        1
+      ]
+    },
+    {
+      "id": 82,
+      "group_number": 2,
+      "title": "ラテンアメリカの独立と統合",
+      "question_numbers": [
+        9
+      ]
+    },
+    {
+      "id": 83,
+      "group_number": 3,
+      "title": "同盟と外交",
+      "question_numbers": [
+        16
+      ]
+    },
+    {
+      "id": 84,
+      "group_number": 4,
+      "title": "思想の系譜",
+      "question_numbers": [
+        24
+      ]
+    }
   ]
 }
