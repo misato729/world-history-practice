@@ -1,4 +1,4 @@
-FROM node:24-alpine AS base
+FROM node:24-alpine3.22 AS base
 RUN apk add --no-cache openssl postgresql16-client git
 WORKDIR /workspace/frontend
 ENV NODE_OPTIONS=--max-old-space-size=768 \
@@ -26,7 +26,7 @@ RUN npm prune --omit=dev --ignore-scripts --no-audit --no-fund \
     && node scripts/ensure-dependencies.mjs --record \
     && node scripts/patch-node-forge.mjs --check
 
-FROM node:24-alpine AS production
+FROM node:24-alpine3.22 AS production
 RUN apk add --no-cache openssl postgresql16-client
 WORKDIR /workspace/frontend
 COPY --from=production-dependencies /workspace/frontend/package*.json ./
