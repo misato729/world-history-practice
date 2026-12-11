@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "revision": 345,
-  "updated_at": "2026-12-10T19:30:12.028Z",
+  "revision": 347,
+  "updated_at": "2026-12-11T05:05:34.871Z",
   "workspace_relative_to_repo": ".",
   "active_context": "product",
-  "last_checkpoint": "docs/workflow/handoffs/2026-12-10T19-30-12-028Z-r345.json",
+  "last_checkpoint": "docs/workflow/handoffs/2026-12-11T05-05-34-871Z-r347.json",
   "contexts": [
     {
       "id": "product",
@@ -8461,6 +8461,110 @@
             "outcome": "passed",
             "summary": "独立レビュー5回（各回の登録前に必須の修正をすべて反映。第5回の修正はレビュー担当の検証済み出力とバイト一致で移植）を経て、テストDB・ローカルDB・本番DBへ登録公開（20セット600問、論述の模範解答10件が8点）。コミットff4fec2をpushしCI成功・Netlify配信、Flyへ配信（v23、health 200）、本番APIの未ログイン401と未ログイン画面PC/スマホ幅を確認した",
             "at": "2026-12-10T19:30:05.903Z",
+            "failed_criteria": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "mock_11_15_source_fix_20261211",
+      "context": "product",
+      "title": "模試11〜15の書籍出典の確認事項を本ごとの点検結果（案A）どおりに修正",
+      "status": "done",
+      "depends_on": [
+        "mock_11_15_registration_20261209"
+      ],
+      "authorization": "requested",
+      "request_ref": "2026-12-11 ユーザー: 点検して → 案Aで進めて",
+      "next_action": "なし（完了）。参照頁の外の語を参照頁を加えて残す更新（案B）はユーザー判断。コミット・pushは未依頼。",
+      "evidence": [
+        "local-only/mocks-11-15-source-update-20261211/verification.md",
+        "local-only/mocks-11-15-source-update-20261211/update-build-check.json",
+        "local-only/mocks-11-15-source-update-20261211/local-apply.json",
+        "local-only/mocks-11-15-source-update-20261211/local-verify.json",
+        "local-only/mocks-11-15-source-update-20261211/production-apply.json",
+        "local-only/mocks-11-15-source-update-20261211/production-verify.json",
+        "local-only/mocks-11-15-source-audit-20261211/audit-report.md",
+        "local-only/mocks-11-15-source-audit-20261211/addendum-20261211-review.md"
+      ],
+      "last_verified_at": "2026-12-11T05:02:14Z",
+      "verification_scope": "模試11〜15の46問・書籍出典49件（詳説42・用語集7）のsectionと15件のchecked_atを更新。使い捨てテストDB（中断・途中失敗・再開・再実行・停止条件。削除済み）、ローカルDB（バックアップ・復元演習・適用・別接続の再読込・再実行）、本番DB（接続プールを通らない直接接続でバックアップ・点検・適用・別接続の再読込・再実行）で確認。両DBとも対象の回答履歴・演習記録0件で削除・無効化0、20セット600問を維持。独立レビュー3回（最終判定: 適用してよい）。本番ログイン後の画面での出典表示は未確認。デプロイ・コミット・pushなし。日時はUTC。",
+      "acceptance": [
+        {
+          "id": "automated",
+          "kind": "automated",
+          "description": "更新データは55件のsection（と一部のchecked_at）だけを変え、専用テストDBで巻き戻し・更新・再読込・再実行が通る。対象外の問題・教材・利用者データは不変（2026-12-11 独立レビューの訂正により対象は46問・49件へ縮小。根拠は訂正記録2つと点検への追記）",
+          "verification": "build-update.py の生成時検査、launch.mjs test inspect→rollback→apply→verify→再apply（合成の回答履歴・お気に入り・演習記録を含む）。1問ずつ確定する設計への変更後は、rollbackに代えてinterrupt（25問目の確定直前に失敗→巻き戻し）・途中失敗→再開・apply記録なしの再実行・停止条件（演習記録の無効化・点検後の無関係な変化）を確認",
+          "status": "passed",
+          "evidence": [
+            "local-only/mocks-11-15-source-update-20261211/verification.md",
+            "local-only/mocks-11-15-source-update-20261211/update-build-check.json",
+            "local-only/mocks-11-15-source-update-20261211/test-interrupt.json",
+            "local-only/mocks-11-15-source-update-20261211/test-apply.json",
+            "local-only/mocks-11-15-source-update-20261211/test-verify.json",
+            "local-only/mocks-11-15-source-update-20261211/test-reapply.json",
+            "local-only/mocks-11-15-source-update-20261211/test-drop.json"
+          ],
+          "checked_at": "2026-12-11"
+        },
+        {
+          "id": "review",
+          "kind": "review",
+          "description": "作者と別担当による本ごとの判断（画像・OCR・照合記録）と更新データ・更新処理の安全性のレビュー",
+          "verification": "独立レビューの報告と、指摘の反映後の再検査",
+          "status": "passed",
+          "evidence": [
+            "local-only/mocks-11-15-source-update-20261211/verification.md",
+            "local-only/mocks-11-15-source-audit-20261211/addendum-20261211-review.md",
+            "local-only/mocks-11-15-source-update-20261211/b1-visual-check.json",
+            "local-only/mocks-11-15-source-update-20261211/source-corrections-20261211.json",
+            "local-only/mocks-11-15-source-update-20261211/source-corrections-b1-20261211.json"
+          ],
+          "checked_at": "2026-12-11",
+          "reviewer": "independent reviewer (subagent)"
+        },
+        {
+          "id": "local",
+          "kind": "automated",
+          "description": "ローカルDBのバックアップ後に更新し、別接続の再読込で確認",
+          "verification": "backup.mjs local、launch.mjs local inspect→apply→verify（復元演習restore-drill.mjsとapplyの再実行も実施）",
+          "status": "passed",
+          "evidence": [
+            "local-only/mocks-11-15-source-update-20261211/local-backup.json",
+            "local-only/mocks-11-15-source-update-20261211/local-restore-drill.json",
+            "local-only/mocks-11-15-source-update-20261211/local-apply.json",
+            "local-only/mocks-11-15-source-update-20261211/local-verify.json",
+            "local-only/mocks-11-15-source-update-20261211/local-reapply.json"
+          ],
+          "checked_at": "2026-12-11"
+        },
+        {
+          "id": "production",
+          "kind": "automated",
+          "description": "本番DBのバックアップ後に更新し、別接続の再読込で確認（演習記録の無効化が生じる場合は適用前に停止して確認）",
+          "verification": "backup.mjs production、launch.mjs production inspect→apply→verify（2回目のレビューを受け、接続プールを通らない直接接続で実施。applyの再実行も実施）",
+          "status": "passed",
+          "evidence": [
+            "local-only/mocks-11-15-source-update-20261211/production-direct-check.json",
+            "local-only/mocks-11-15-source-update-20261211/production-backup.json",
+            "local-only/mocks-11-15-source-update-20261211/production-before.json",
+            "local-only/mocks-11-15-source-update-20261211/production-apply.json",
+            "local-only/mocks-11-15-source-update-20261211/production-verify.json",
+            "local-only/mocks-11-15-source-update-20261211/production-reapply.json",
+            "local-only/mocks-11-15-source-update-20261211/verification.md"
+          ],
+          "checked_at": "2026-12-11"
+        }
+      ],
+      "execution": {
+        "worker": "author",
+        "max_attempts": 3,
+        "attempts": [
+          {
+            "number": 1,
+            "outcome": "passed",
+            "summary": "模試11〜15の書籍出典の確認事項（46問・49件）を、使い捨てテストDB・ローカルDB・本番DB（直接接続）で更新・検証した。独立レビュー3回（最終判定: 適用してよい）。両DBとも対象の回答履歴・演習記録0件で削除・無効化0、20セット600問を維持。",
+            "at": "2026-12-11T05:05:30.485Z",
             "failed_criteria": []
           }
         ]
