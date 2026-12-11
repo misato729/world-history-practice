@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "revision": 333,
-  "updated_at": "2026-11-30T07:31:56.083Z",
+  "revision": 335,
+  "updated_at": "2026-11-30T07:46:11.480Z",
   "workspace_relative_to_repo": ".",
   "active_context": "service",
-  "last_checkpoint": "docs/workflow/handoffs/2026-11-30T07-31-56-083Z-r333.json",
+  "last_checkpoint": "docs/workflow/handoffs/2026-11-30T07-46-11-480Z-r335.json",
   "contexts": [
     {
       "id": "product",
@@ -8084,6 +8084,61 @@
             "outcome": "passed",
             "summary": "評価2：修正後HTTP/外部smokeと通常Chrome PC/SP実操作・独立レビューPASS、対象外保持とソース/記録の必須CI成功",
             "at": "2026-11-30T07:31:54.747Z",
+            "failed_criteria": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "domain_update_notice_20261130",
+      "context": "service",
+      "title": "URL変更を本番更新履歴へ追加",
+      "status": "done",
+      "authorization": "requested",
+      "request_ref": "2026-11-30 更新履歴にURL変更した旨を追加しておいてください",
+      "depends_on": [
+        "domain_migration_20261130"
+      ],
+      "next_action": "依頼完了。追加の依頼待ち",
+      "evidence": [
+        "docs/domain-migration-20261130.md"
+      ],
+      "last_verified_at": "2026-11-30T07:44:33.580Z",
+      "verification_scope": "管理APIでID4を1件追加、既存3件全項目保持。再読込と再実行skipで重複なし。PC1440/SP390の新項目最上段/折返し/横overflowなしを独立レビューPASS。通常端末smoke3/3成功。コード/配信/問題/利用者/履歴/決済を変更しない。",
+      "acceptance": [
+        {
+          "id": "notice",
+          "kind": "automated",
+          "description": "URL変更告知を1件追加、既存履歴保持、再読込と再実行で重複なし",
+          "verification": "事前公開一覧控え、管理API1回、別GETと重複検査",
+          "status": "passed",
+          "evidence": [
+            "docs/domain-migration-20261130.md"
+          ],
+          "checked_at": "2026-11-30T07:44:33.580Z"
+        },
+        {
+          "id": "review",
+          "kind": "review",
+          "description": "追加範囲とPC/SP更新履歴表示を独立確認",
+          "verification": "別担当の前後一覧比較と本番表示",
+          "status": "passed",
+          "evidence": [
+            "docs/domain-migration-20261130.md"
+          ],
+          "checked_at": "2026-11-30T07:44:33.580Z",
+          "reviewer": "domain_review"
+        }
+      ],
+      "execution": {
+        "worker": "domain_notice_implementer",
+        "max_attempts": 3,
+        "attempts": [
+          {
+            "number": 1,
+            "outcome": "passed",
+            "summary": "URL変更告知を管理APIで1件追加、既存3件保持・再読込・再実行skipとPC/SP表示の独立レビューPASS",
+            "at": "2026-11-30T07:46:10.411Z",
             "failed_criteria": []
           }
         ]

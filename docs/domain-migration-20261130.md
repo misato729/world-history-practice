@@ -79,3 +79,20 @@ CI/初回評価保存の引き継ぎ：`docs/workflow/handoffs/2026-11-30T07-08-
 完了評価/引き継ぎ：`docs/workflow/handoffs/2026-11-30T07-31-54-747Z-r332.json`。
 
 完了評価/引き継ぎ：`docs/workflow/handoffs/2026-11-30T07-31-56-083Z-r333.json`。
+
+## 追加依頼：更新履歴への告知（2026-11-30）
+
+ユーザー「更新履歴にURL変更した旨を追加しておいてください」により、本番の更新履歴へ2026-11-30付で「サイトURLを https://world-history.misato-lab.com/ に変更しました。旧URLからも新URLへ自動的に移動します。」を1件追加した。
+
+- 既存3件を公開APIからローカル専用の控えに保存。既存の管理API POST /api/v1/admin/updatesだけを使用し、ID4を追加、全4件となった。既存管理者のid/role/auth_versionをサーバー内だけで読み、既存issuerで60秒以内のtokenを一時使用。有効/61秒後無効を検査し、token・秘密値・個人情報をファイルやログへ保存しない。管理者の新規作成・昇格・パスワード変更なし。
+- 同一プロセス内の別GETと公開API GETで再読込し、既存3件の全公開項目deepEqual、新規1件だけ追加を確認。再実行は既存告知を検出してPOSTせずskip、4件のまま不変。
+- 安全な件数・ID・比較結果は local-only/domain-migration-20261130/update-notice-safe-proof.json。追加前/後の公開一覧控えも同じGit除外ディレクトリに保持。既存管理APIの1行INSERTのみで、問題・採点規則・利用者・履歴・決済の変更なし。配信設定・サーバーイメージ・コード変更、再デプロイは不要。
+- 独立担当domain_reviewによる事前レビュー成功。最終前後比較も独立PASS。PC1440×900/SP390×844の通常Chromeで更新履歴4件・告知が最上段1件・日付と新URLの表示、重複なし、長URLの折返し、横overflow/行の範囲外0、視覚確認の重なり/クリップなしを確認。viewport復元済み。安全なUI証跡は update-notice-ui-safe-proof.json。
+
+この追加依頼はデータ追加のみであり、今回の追記はローカル作業記録として保持する。新たなcommit/pushは行わない。
+
+追加告知の検証時点では、この端末の通常Node smokeも画面/API/DBの3件すべて成功し、以前のCLI名前解決制約も解消した。
+
+告知追加の評価/完了記録：`docs/workflow/handoffs/2026-11-30T07-46-10-411Z-r334.json`。
+
+告知追加の評価/完了記録：`docs/workflow/handoffs/2026-11-30T07-46-11-480Z-r335.json`。
