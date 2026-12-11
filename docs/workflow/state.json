@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "revision": 335,
-  "updated_at": "2026-11-30T07:46:11.480Z",
+  "revision": 345,
+  "updated_at": "2026-12-10T19:30:12.028Z",
   "workspace_relative_to_repo": ".",
-  "active_context": "service",
-  "last_checkpoint": "docs/workflow/handoffs/2026-11-30T07-46-11-480Z-r335.json",
+  "active_context": "product",
+  "last_checkpoint": "docs/workflow/handoffs/2026-12-10T19-30-12-028Z-r345.json",
   "contexts": [
     {
       "id": "product",
@@ -8139,6 +8139,328 @@
             "outcome": "passed",
             "summary": "URL変更告知を管理APIで1件追加、既存3件保持・再読込・再実行skipとPC/SP表示の独立レビューPASS",
             "at": "2026-11-30T07:46:10.411Z",
+            "failed_criteria": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "mock_11_15_authoring_20261209",
+      "context": "product",
+      "title": "模試11〜15の新稿150問を作成・原典照合しMarkdown納品",
+      "status": "done",
+      "depends_on": [],
+      "authorization": "requested",
+      "request_ref": "2026-12-09 ユーザー: 模試11〜15を作成してください",
+      "next_action": "Markdownを確認可能。登録・公開・採点規則の実装・送信は追加依頼に従う。公開前に原典と文面が近い選択肢の言い換え要否を判断する。",
+      "evidence": [
+        "local-only/mocks-11-15-20261209/markdown/README.md",
+        "local-only/mocks-11-15-20261209/verification.md",
+        "local-only/mocks-11-15-20261209/fingerprints.json"
+      ],
+      "last_verified_at": "2026-12-09",
+      "verification_scope": "新作150問（選択100・語句40・論述10）の構成/下線順/字数/語句の重複・露出/正答肢の長さを自動検査。語句40問の見出し・頻度を原画像で目視、他はOCR照合。別担当の盲解と再確認。DB登録/公開/機械採点登録/Git送信/デプロイなし。",
+      "acceptance": [
+        {
+          "id": "structure",
+          "kind": "automated",
+          "description": "150問の構成・下線順・正答数・論述字数と配点・語句の重複と露出を確認",
+          "verification": "build-md.py / xcheck.py / lenaudit.py / image_checks.py の実行結果",
+          "status": "passed",
+          "evidence": [
+            "local-only/mocks-11-15-20261209/structure-check.json",
+            "local-only/mocks-11-15-20261209/exposure-check.json"
+          ],
+          "checked_at": "2026-12-09"
+        },
+        {
+          "id": "review",
+          "kind": "review",
+          "description": "作者と別担当による盲解、全肢の根拠・誤答肢・採点基準の評価、修正後の再確認",
+          "verification": "セットごとの盲解記録・レビュー記録・再確認記録",
+          "status": "passed",
+          "evidence": [
+            "local-only/mocks-11-15-20261209/reviews/s11-review.json",
+            "local-only/mocks-11-15-20261209/reviews/s12-review.json",
+            "local-only/mocks-11-15-20261209/reviews/s13-review.json",
+            "local-only/mocks-11-15-20261209/reviews/s14-review.json",
+            "local-only/mocks-11-15-20261209/reviews/s15-review.json",
+            "local-only/mocks-11-15-20261209/reviews/s11-recheck.json",
+            "local-only/mocks-11-15-20261209/reviews/s12-recheck.json",
+            "local-only/mocks-11-15-20261209/reviews/s13-recheck.json",
+            "local-only/mocks-11-15-20261209/reviews/s14-recheck.json",
+            "local-only/mocks-11-15-20261209/reviews/s15-recheck.json",
+            "local-only/mocks-11-15-20261209/reviews/final-changes-recheck.json"
+          ],
+          "reviewer": "independent blind reviewers (one per set)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "execution": {
+        "worker": "author",
+        "max_attempts": 3,
+        "attempts": [
+          {
+            "number": 1,
+            "outcome": "failed",
+            "summary": "初稿の独立盲解レビュー：正答肢が最長になる偏り49/91、表の未出力、本文・前問による要素や語句の露出、頻度根拠が成立しない語句1件、採点規則の不整合などを検出。記録を残して改稿した。",
+            "at": "2026-12-09T05:24:33.814Z",
+            "failed_criteria": []
+          },
+          {
+            "number": 2,
+            "outcome": "passed",
+            "summary": "改稿後の150問：構成・下線順・論述字数と配点・語句の重複と露出の自動検査に合格。別担当の再確認で5セットとも前回指摘が解消し新たな要修正なし。語句40問は原画像で目視、他はOCR照合。",
+            "at": "2026-12-09T05:24:40.521Z",
+            "failed_criteria": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "mock_11_15_registration_20261209",
+      "context": "product",
+      "title": "模試11〜15の150問をローカル・本番へ登録公開し論述10問の採点規則を整備",
+      "status": "done",
+      "depends_on": [
+        "mock_11_15_authoring_20261209"
+      ],
+      "authorization": "requested",
+      "request_ref": "2026-12-09 ユーザー: ローカル・本番に登録し、採点ルールも整えて公開してください",
+      "next_action": "追加依頼待ち。本番ログイン後の画面確認はユーザー側。採点規則の変更時はversionを上げる",
+      "evidence": [
+        "local-only/mocks-11-15-registration-20261209/verification.md",
+        "local-only/mocks-11-15-registration-20261209/payload-build-check.json",
+        "local-only/mocks-11-15-registration-20261209/local-apply.json",
+        "local-only/mocks-11-15-registration-20261209/local-verify.json",
+        "local-only/mocks-11-15-registration-20261209/production-apply.json",
+        "local-only/mocks-11-15-registration-20261209/production-verify.json"
+      ],
+      "last_verified_at": "2026-12-10",
+      "verification_scope": "ローカル・本番DBへの登録公開、Fly API配信、本番API確認、Netlify配信復旧（f09087d）後の未ログイン本番画面PC/スマホ幅の確認まで完了。本番ログイン後（有料会員・管理者）の画面は未確認。",
+      "acceptance": [
+        {
+          "id": "automated",
+          "kind": "automated",
+          "description": "登録データと原稿の一致、採点規則の反例テスト、専用テストDBでの巻き戻し・登録・再読込、既存データの不変",
+          "verification": "npm test / typecheck / build / test:server、launch.mjs test inspect→rollback→apply→verify",
+          "status": "passed",
+          "evidence": [
+            "local-only/mocks-11-15-registration-20261209/verification.md",
+            "local-only/mocks-11-15-registration-20261209/test-apply.json",
+            "local-only/mocks-11-15-registration-20261209/test-rollback.json"
+          ],
+          "checked_at": "2026-12-09"
+        },
+        {
+          "id": "review",
+          "kind": "review",
+          "description": "作者と別担当による登録データ保全・分類・採点規則の反例探索・登録処理の安全性のレビュー",
+          "verification": "独立レビュー3回の報告と修正後の再実行",
+          "status": "passed",
+          "evidence": [
+            "local-only/mocks-11-15-registration-20261209/verification.md"
+          ],
+          "reviewer": "independent reviewer (subagent)",
+          "checked_at": "2026-12-09"
+        },
+        {
+          "id": "local",
+          "kind": "automated",
+          "description": "ローカルDBのバックアップ後に登録公開し、別接続の再読込と実画面で確認",
+          "verification": "launch.mjs local inspect→apply→verify、PC/スマホ幅の画面確認",
+          "status": "passed",
+          "evidence": [
+            "local-only/mocks-11-15-registration-20261209/local-apply.json",
+            "local-only/mocks-11-15-registration-20261209/local-verify.json"
+          ],
+          "checked_at": "2026-12-09"
+        },
+        {
+          "id": "production",
+          "kind": "automated",
+          "description": "本番DBのバックアップ後に登録公開し、本番API・画面で確認",
+          "verification": "launch.mjs production inspect→apply→verify、本番HTTPと画面",
+          "status": "passed",
+          "evidence": [
+            "local-only/mocks-11-15-registration-20261209/production-apply.json",
+            "local-only/mocks-11-15-registration-20261209/production-verify.json",
+            "local-only/mocks-11-15-registration-20261209/verification.md"
+          ],
+          "checked_at": "2026-12-10"
+        }
+      ],
+      "execution": {
+        "worker": "author",
+        "max_attempts": 4,
+        "attempts": [
+          {
+            "number": 1,
+            "outcome": "passed",
+            "summary": "本番DB登録公開・Fly API配信・本番API確認に加え、Netlifyの秘密スキャン誤検知をプラグイン改名（f09087d）で解消し、未ログイン本番画面をPC/スマホ幅で確認した",
+            "at": "2026-12-10T09:11:34.732Z",
+            "failed_criteria": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "mock_16_20_authoring_20261210",
+      "context": "product",
+      "title": "模試16〜20の新稿150問を作成・原典照合しMarkdown納品",
+      "status": "done",
+      "depends_on": [],
+      "authorization": "requested",
+      "request_ref": "2026-12-10 ユーザー: 模試16~20を作成してください",
+      "next_action": "Markdownを確認可能。登録・公開・採点規則の実装・送信は追加依頼に従う。",
+      "evidence": [
+        "local-only/mocks-16-20-20261210/markdown/README.md",
+        "local-only/mocks-16-20-20261210/verification.md",
+        "local-only/mocks-16-20-20261210/fingerprints.json",
+        "local-only/mocks-16-20-20261210/design.json",
+        "local-only/mocks-16-20-20261210/current-sources.json"
+      ],
+      "last_verified_at": "2026-12-10",
+      "verification_scope": "新作150問（選択100・語句40・論述10）の構成/下線順/字数/語句の重複・露出/正答肢の長さを自動検査。語句40問の見出し・頻度を原画像で目視、他はOCR照合。別担当の盲解・レビューと再確認（最終5件の反映後は自動検査のみ）。DB登録/公開/機械採点登録/Git送信/デプロイなし。",
+      "acceptance": [
+        {
+          "id": "structure",
+          "kind": "automated",
+          "description": "150問の構成・下線順・正答数・論述字数と配点・語句の重複と露出を確認",
+          "verification": "build-md.py / xcheck.py / lenaudit.py / image_checks.py の実行結果",
+          "status": "passed",
+          "evidence": [
+            "local-only/mocks-16-20-20261210/structure-check.json",
+            "local-only/mocks-16-20-20261210/exposure-check.json"
+          ],
+          "checked_at": "2026-12-10"
+        },
+        {
+          "id": "review",
+          "kind": "review",
+          "description": "作者と別担当による盲解、全肢の根拠・誤答肢・採点基準の評価、修正後の再確認",
+          "verification": "セットごとの盲解記録・レビュー記録・再確認記録",
+          "status": "passed",
+          "evidence": [
+            "local-only/mocks-16-20-20261210/reviews/s16-blind.json",
+            "local-only/mocks-16-20-20261210/reviews/s17-blind.json",
+            "local-only/mocks-16-20-20261210/reviews/s18-blind.json",
+            "local-only/mocks-16-20-20261210/reviews/s19-blind.json",
+            "local-only/mocks-16-20-20261210/reviews/s20-blind.json",
+            "local-only/mocks-16-20-20261210/reviews/s16-review.json",
+            "local-only/mocks-16-20-20261210/reviews/s17-review.json",
+            "local-only/mocks-16-20-20261210/reviews/s18-review.json",
+            "local-only/mocks-16-20-20261210/reviews/s19-review.json",
+            "local-only/mocks-16-20-20261210/reviews/s20-review.json",
+            "local-only/mocks-16-20-20261210/reviews/recheck.json"
+          ],
+          "checked_at": "2026-12-10",
+          "reviewer": "independent blind reviewers (one per set) and a separate rechecker"
+        }
+      ],
+      "execution": {
+        "worker": "author",
+        "max_attempts": 3,
+        "attempts": [
+          {
+            "number": 1,
+            "outcome": "failed",
+            "summary": "初稿の独立盲解レビュー：5セットとも客観28問は一致したが、本文が論述要素や正答を与える露出（major 4）、語句記述の語形の手掛かり・許容表記の過不足、論述の許容表現・保留条件の不足、文型による手掛かり、先行問による後問の手掛かりなど計37件を検出。記録を残して改稿した。",
+            "at": "2026-12-10T10:46:14.792Z",
+            "failed_criteria": []
+          },
+          {
+            "number": 2,
+            "outcome": "passed",
+            "summary": "改稿後の150問：構成・下線順・論述字数と配点・語句の重複と露出の自動検査に合格。別担当の再確認で37件中36件解消、一部解消1件と新規4件を反映し自動検査を再実行。語句40問は原画像で目視、他はOCR照合。",
+            "at": "2026-12-10T10:46:15.219Z",
+            "failed_criteria": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "mock_16_20_registration_20261210",
+      "context": "product",
+      "title": "模試16〜20の150問をローカル・本番へ登録公開し論述10問の採点規則を整備",
+      "status": "done",
+      "depends_on": [
+        "mock_16_20_authoring_20261210"
+      ],
+      "authorization": "requested",
+      "request_ref": "2026-12-10 ユーザー: 登録・公開して",
+      "next_action": "追加依頼待ち。本番ログイン後の画面確認はユーザー側。採点規則の変更時はversionを上げる",
+      "evidence": [
+        "local-only/mocks-16-20-registration-20261210/verification.md",
+        "local-only/mocks-16-20-registration-20261210/payload-build-check.json",
+        "local-only/mocks-16-20-registration-20261210/local-apply.json",
+        "local-only/mocks-16-20-registration-20261210/local-verify.json",
+        "local-only/mocks-16-20-registration-20261210/production-apply.json",
+        "local-only/mocks-16-20-registration-20261210/production-verify.json"
+      ],
+      "last_verified_at": "2026-12-10",
+      "verification_scope": "ローカル・本番DBへの登録公開（20セット600問）、Fly API配信（ff4fec2、v23）、Netlify配信、本番API（未ログイン）と未ログイン本番画面PC/スマホ幅の確認まで完了。ログイン後の演習・論述採点はテストDB接続のローカル起動で確認。本番ログイン後（有料会員・管理者）の画面は未確認。日付はUTC。",
+      "acceptance": [
+        {
+          "id": "automated",
+          "kind": "automated",
+          "description": "登録データと原稿の一致、採点規則の反例テスト、専用テストDBでの巻き戻し・登録・再読込、既存データの不変",
+          "verification": "npm test / typecheck / build / test:server、mock1620EssayProfiles.test.ts、launch.mjs test inspect→rollback→apply→verify",
+          "status": "passed",
+          "evidence": [
+            "local-only/mocks-16-20-registration-20261210/verification.md",
+            "local-only/mocks-16-20-registration-20261210/test-apply.json",
+            "local-only/mocks-16-20-registration-20261210/test-rollback.json"
+          ],
+          "checked_at": "2026-12-10"
+        },
+        {
+          "id": "review",
+          "kind": "review",
+          "description": "作者と別担当による登録データ保全・分類・採点規則の反例探索・登録処理の安全性のレビュー",
+          "verification": "独立レビュー5回の報告と修正後の再実行。第5回の修正はレビュー担当が生成スクリプトの複製で検証した出力と、作者の生成物がバイト一致（18-1-5は問ごとに一致）",
+          "status": "passed",
+          "evidence": [
+            "local-only/mocks-16-20-registration-20261210/verification.md"
+          ],
+          "reviewer": "independent reviewer (subagent)",
+          "checked_at": "2026-12-10"
+        },
+        {
+          "id": "local",
+          "kind": "automated",
+          "description": "ローカルDBのバックアップ後に登録公開し、別接続の再読込と実画面で確認",
+          "verification": "旧版登録をバックアップから戻した後に launch.mjs local inspect→apply→verify、固定大問定義との照合、PC/スマホ幅の画面確認（テストDB接続のローカル起動）",
+          "status": "passed",
+          "evidence": [
+            "local-only/mocks-16-20-registration-20261210/local-apply.json",
+            "local-only/mocks-16-20-registration-20261210/local-verify.json"
+          ],
+          "checked_at": "2026-12-10"
+        },
+        {
+          "id": "production",
+          "kind": "automated",
+          "description": "本番DBのバックアップ後に登録公開し、本番API・画面で確認",
+          "verification": "launch.mjs production inspect→apply→verify、本番HTTP（未ログインのカタログ・新規問題401）と未ログイン画面",
+          "status": "passed",
+          "evidence": [
+            "local-only/mocks-16-20-registration-20261210/production-apply.json",
+            "local-only/mocks-16-20-registration-20261210/production-verify.json",
+            "local-only/mocks-16-20-registration-20261210/verification.md"
+          ],
+          "checked_at": "2026-12-10"
+        }
+      ],
+      "execution": {
+        "worker": "author",
+        "max_attempts": 4,
+        "attempts": [
+          {
+            "number": 1,
+            "outcome": "passed",
+            "summary": "独立レビュー5回（各回の登録前に必須の修正をすべて反映。第5回の修正はレビュー担当の検証済み出力とバイト一致で移植）を経て、テストDB・ローカルDB・本番DBへ登録公開（20セット600問、論述の模範解答10件が8点）。コミットff4fec2をpushしCI成功・Netlify配信、Flyへ配信（v23、health 200）、本番APIの未ログイン401と未ログイン画面PC/スマホ幅を確認した",
+            "at": "2026-12-10T19:30:05.903Z",
             "failed_criteria": []
           }
         ]
